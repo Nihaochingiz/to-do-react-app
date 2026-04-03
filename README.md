@@ -1,70 +1,145 @@
-# Getting Started with Create React App
+Вот полная документация README для вашего проекта:
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## `README.md`
 
-## Available Scripts
+```markdown
+# To-Do List Application
 
-In the project directory, you can run:
+Простое приложение для управления задачами (To-Do List) с сохранением данных в localStorage. Приложение позволяет добавлять, отмечать выполненные и удалять задачи. Все данные сохраняются в браузере и не теряются после перезагрузки страницы.
 
-### `npm start`
+## Функционал
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Добавление новых задач
+- Отметка задач как выполненных
+- Удаление задач
+- Автоматическое сохранение всех задач в localStorage
+- Загрузка сохраненных задач при запуске приложения
+- Адаптивный дизайн
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Технологии
 
-### `npm test`
+- React 18
+- JavaScript (ES6+)
+- CSS3
+- LocalStorage API
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Установка и запуск
 
-### `npm run build`
+### Требования
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js (версия 14 или выше)
+- npm (менеджер пакетов)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Инструкция по установке
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Клонируйте репозиторий или создайте новый проект:
 
-### `npm run eject`
+```bash
+npm create vite@latest todo-app -- --template react
+cd todo-app
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+2. Скопируйте файлы компонентов в соответствующие папки:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+├── components/
+│   ├── AddTask.jsx
+│   ├── TaskItem.jsx
+│   └── TaskList.jsx
+├── App.jsx
+├── App.css
+└── index.js
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. Установите зависимости (если создавали проект с нуля):
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm install
+```
 
-## Learn More
+4. Запустите приложение в режиме разработки:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm run dev
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+5. Откройте браузер по адресу, указанному в терминале (обычно `http://localhost:5173`)
 
-### Code Splitting
+### Сборка для продакшена
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm run build
+```
 
-### Analyzing the Bundle Size
+Собранные файлы будут находиться в папке `dist`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Структура проекта
 
-### Making a Progressive Web App
+```
+todo-app/
+├── src/
+│   ├── components/
+│   │   ├── AddTask.jsx      # Компонент формы добавления задачи
+│   │   ├── TaskItem.jsx     # Компонент отдельной задачи
+│   │   └── TaskList.jsx     # Компонент списка задач
+│   ├── App.jsx              # Главный компонент приложения
+│   ├── App.css              # Стили приложения
+│   └── index.js             # Точка входа
+├── public/
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Компоненты
 
-### Advanced Configuration
+### AddTask (AddTask.jsx)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Компонент формы для добавления новых задач.
 
-### Deployment
+**Props:**
+- `onAdd` (function) - колбэк, вызываемый при добавлении задачи
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### TaskItem (TaskItem.jsx)
 
-### `npm run build` fails to minify
+Компонент для отображения отдельной задачи.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Props:**
+- `task` (object) - объект задачи с полями id, text, completed
+- `onDelete` (function) - колбэк для удаления задачи
+- `onToggle` (function) - колбэк для изменения статуса задачи
+
+### TaskList (TaskList.jsx)
+
+Компонент для отображения списка всех задач.
+
+**Props:**
+- `tasks` (array) - массив задач
+- `onDelete` (function) - колбэк для удаления задачи
+- `onToggle` (function) - колбэк для изменения статуса задачи
+
+## Работа с localStorage
+
+Приложение автоматически сохраняет все задачи в localStorage при каждом изменении. Ключ для хранения данных: `"todo-tasks"`.
+
+При загрузке приложения данные автоматически извлекаются из localStorage и восстанавливаются.
+
+## Краткая инструкция по быстрому запуску
+
+```bash
+# 1. Клонировать репозиторий
+git clone https://github.com/nihaochingiz/todo-app.git
+
+# 2. Перейти в папку проекта
+cd todo-app
+
+# 3. Установить зависимости
+npm install
+
+# 4. Запустить приложение
+npm run dev
+```
+
+Готово! Приложение будет доступно по адресу `http://localhost:5173`
